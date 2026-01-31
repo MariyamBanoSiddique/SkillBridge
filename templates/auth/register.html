@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register | SkillBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+  <div class="floating-elements">
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <div class="branding">
+        <h1>Skill<span>Bridge</span></h1>
+        <p class="tagline">Join thousands of freelancers and clients building smarter together</p>
+        <ul class="features-list">
+          <li>Get AI Skill Suggestions</li>
+          <li>Find Perfect Projects</li>
+          <li>Build Your Portfolio</li>
+          <li>Secure Payments & Tracking</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Join SkillBridge</h2>
+          <p class="auth-subtitle">Create your free account in 2 minutes</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required class="form-input" placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required class="form-input" placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required class="form-input" placeholder="Create a strong password">
+          </div>
+
+          <div class="form-group">
+            <label>Select Your Role</label>
+            <select name="role" required class="form-select">
+              <option value="">I want to...</option>
+              <option value="client">Hire Freelancers (Client)</option>
+              <option value="freelancer">Work on Projects (Freelancer)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Skills (Optional)</label>
+            <input type="text" name="skills" class="form-input" placeholder="python, flask, html, design, marketing">
+            <p class="skills-hint">Separate skills with commas. Our AI will suggest related skills.</p>
+          </div>
+
+          <button type="submit" class="submit-btn">Create Free Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account?
+          <a href="{{ url_for('auth.login') }}">Login Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // For role selection styling
+    const roleSelect = document.querySelector('select[name="role"]');
+    if (roleSelect) {
+      const roleOptions = document.querySelectorAll('.role-option');
+      
+      roleOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          roleOptions.forEach(opt => opt.classList.remove('selected'));
+          option.classList.add('selected');
+          roleSelect.value = option.dataset.value;
+        });
+      });
+      
+      roleSelect.addEventListener('change', () => {
+        roleOptions.forEach(opt => opt.classList.remove('selected'));
+        const selectedOption = document.querySelector(`.role-option[data-value="${roleSelect.value}"]`);
+        if (selectedOption) {
+          selectedOption.classList.add('selected');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

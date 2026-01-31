@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin | Projects</title>
+
+  <!-- ===== EMBEDDED CSS ===== -->
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    .logout {
+      background: #dc2626;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .container {
+      padding: 24px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5f5;
+      font-size: 16px;
+    }
+
+    .project-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    .project-card h3 {
+      margin-top: 0;
+      color: #1e293b;
+    }
+
+    .meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .section {
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: white;
+      background: #2563eb;
+    }
+
+    .badge.danger {
+      background: #dc2626;
+    }
+
+    .rating {
+      background: #fef3c7;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .muted {
+      color: #64748b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Admin – All Projects</h2>
+  <a href="{{ url_for('auth.logout') }}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+  <!-- ===== SEARCH BAR ===== -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by project title, client or freelancer name...">
+  </div>
+
+  <!-- ===== PROJECT LIST ===== -->
+  {% for item in projects %}
+  <div class="project-card searchable">
+
+    <h3>{{ item.project.title }}</h3>
+    <p class="muted">{{ item.project.description }}</p>
+
+    <div class="meta">
+      <span><strong>Status:</strong> {{ item.project.status }}</span>
+      <span><strong>Budget:</strong> ₹{{ item.project.budget }}</span>
+      <span><strong>Skills:</strong> {{ item.project.skills | join(", ") }}</span>
+    </div>
+
+    <div class="section">
+      <p><strong>Client:</strong>
+        {{ item.client.name }} ({{ item.client.email }})
+      </p>
+
+      {% if item.freelancer %}
+        <p><strong>Freelancer:</strong>
+          {{ item.freelancer.name }} ({{ item.freelancer.email }})
+        </p>
+      {% else %}
+        <p class="muted">No freelancer assigned</p>
+      {% endif %}
+    </div>
+
+    {% if item.project.get('rating') is not none %}
+  <div class="rating">
+    ⭐ {{ item.project.rating }} / 5
+    {% if item.project.feedback %}
+      <p>{{ item.project.feedback }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+
+    {% set rating = item.project.get('rating') %}
+
+{% if item.project.status == "revision_requested" or (rating is not none and rating <= 2) %}
+  <span class="badge danger">⚠ Dispute / Attention Required</span>
+{% else %}
+  <span class="badge">Normal</span>
+{% endif %}
+
+
+    <p class="muted">
+      Created on {{ item.project.created_at.strftime("%d %b %Y") }}
+    </p>
+
+  </div>
+  {% endfor %}
+
+</div>
+
+<!-- ===== SEARCH SCRIPT ===== -->
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".searchable");
+
+  searchInput.addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+    cards.forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(value)
+        ? "block"
+        : "none";
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+  font-family: Arial;
+  background: #f4f4f4;
+}
+
+form {
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  background: white;
+}
+
+input, button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+.navbar {
+  background: #1dbf73;
+  padding: 10px;
+  color: white;
+}
+
+.sidebar {
+  width: 200px;
+  background: #333;
+  color: white;
+  position: fixed;
+  height: 100%;
+}

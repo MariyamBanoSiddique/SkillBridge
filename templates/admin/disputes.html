@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Disputes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+<h2>Disputes</h2>
+
+{% for item in disputes %}
+
+<div class="card warning">
+
+  <h4>{{ item.project.title }}</h4>
+
+  <p><b>Raised By:</b> {{ item.user.name }}</p>
+
+  <p><b>Reason:</b> {{ item.dispute.reason }}</p>
+
+  <p>Status: {{ item.dispute.status }}</p>
+
+  {% if item.dispute.file %}
+    <a href="{{ url_for('static',
+       filename='uploads/disputes/' + item.dispute.file) }}"
+       target="_blank">View Evidence</a>
+  {% endif %}
+
+  {% if item.dispute.status != "resolved" %}
+
+  <form method="POST"
+      action="{{ url_for('admin.resolve_dispute',
+                          dispute_id=item.dispute._id) }}">
+
+  <input type="hidden" name="csrf" value="1">
+
+  <textarea name="response"
+            placeholder="Admin response"
+            required></textarea>
+
+  <button type="submit" class="btn">Resolve</button>
+
+</form>
+
+
+  {% else %}
+
+  <p><b>Admin:</b> {{ item.dispute.admin_response }}</p>
+
+  {% endif %}
+
+</div>
+
+{% else %}
+<p>No disputes.</p>
+{% endfor %}
+
+
+</body>
+</html>

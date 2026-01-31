@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login | SkillBridge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+  <div class="floating-elements">
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <div class="branding">
+        <h1>Skill<span>Bridge</span></h1>
+        <p class="tagline">AI-powered freelancing platform for smarter collaborations</p>
+        <ul class="features-list">
+          <li>AI-Powered Skill Matching</li>
+          <li>Fake Profile Detection</li>
+          <li>Smart Project Tracking</li>
+          <li>Secure & Transparent Platform</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p class="auth-subtitle">Login to your SkillBridge account</p>
+        </div>
+
+        <form method="POST" autocomplete="off" class="auth-form">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required class="form-input" placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required class="form-input" placeholder="Enter your password">
+          </div>
+
+          <div class="form-extra">
+  <label class="remember-me">
+    <input type="checkbox" name="remember"> Remember me
+  </label>
+  <a href="{{ url_for('auth.forgot_password') }}" class="forgot-password">
+    Forgot password?
+  </a>
+</div>
+
+
+          <button type="submit" class="submit-btn">Login to Account</button>
+        </form>
+
+        <div class="auth-footer">
+          Don't have an account?
+          <a href="{{ url_for('auth.register') }}">Create Account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

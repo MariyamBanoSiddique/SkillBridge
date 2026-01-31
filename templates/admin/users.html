@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin | Users</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .logout {
+      background: #dc2626;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 30px auto;
+      background: white;
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+
+    .search-box {
+      margin: 16px 0 24px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #1e293b;
+      color: white;
+      padding: 12px;
+      font-size: 13px;
+      text-align: left;
+      position: sticky;
+      top: 0;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .active { background: #dcfce7; color: #166534; }
+    .blocked { background: #fee2e2; color: #991b1b; }
+
+    .verified { background: #dbeafe; color: #1e40af; }
+    .not-verified { background: #fef3c7; color: #92400e; }
+
+    .ai-low { background: #fee2e2; color: #991b1b; }
+    .ai-review { background: #fef3c7; color: #92400e; }
+    .ai-normal { background: #dcfce7; color: #166534; }
+
+    .actions a {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+    }
+    .ai-info{
+  background:#e0f2fe;
+  color:#0369a1;
+}
+.btn-view{
+  background:#475569;
+  color:white;
+}
+
+
+    .btn-block { background: #dc2626; }
+    .btn-verify { background: #2563eb; }
+    .btn-flag { background: #f59e0b; }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Admin Panel – User Management</h2>
+  <a href="{{ url_for('auth.logout') }}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+  <h3>All Registered Users (AI + Manual Review)</h3>
+
+  <div class="search-box">
+    <input type="text" id="searchInput"
+           placeholder="Search name, email, role, trust, status...">
+  </div>
+
+  <table>
+
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+
+      <th>Status</th>
+      <th>Verified</th>
+
+      <th>AI Trust</th>
+      <th>AI Score</th>
+      <th>AI Flag</th>
+
+      <th>Rating</th>
+      <th>Last Login</th>
+
+      <th>Action</th>
+    </tr>
+
+    {% for u in users %}
+<tr class="searchable">
+
+<td>{{ u.name }}</td>
+<td>{{ u.email }}</td>
+<td>{{ u.role }}</td>
+
+<!-- STATUS -->
+<td>
+{% if u.status == "blocked" %}
+  <span class="badge blocked">Blocked</span>
+{% else %}
+  <span class="badge active">Active</span>
+{% endif %}
+</td>
+
+<!-- VERIFIED -->
+<td>
+{% if u.verified %}
+  <span class="badge verified">Verified</span>
+{% else %}
+  <span class="badge not-verified">No</span>
+{% endif %}
+</td>
+
+<!-- AI TRUST -->
+<td>
+
+{% if u.trust_status == "low" %}
+  <span class="badge ai-low">Low</span>
+
+{% elif u.trust_status == "review" %}
+  <span class="badge ai-review">Review</span>
+
+{% elif u.trust_status == "new" %}
+  <span class="badge ai-info">New</span>
+
+{% else %}
+  <span class="badge ai-normal">Normal</span>
+
+{% endif %}
+
+</td>
+
+
+<!-- AI SCORE -->
+<td>{{ u.trust_score or "N/A" }}</td>
+
+<!-- AI FLAG -->
+<td>
+{% if u.ai_flag %}
+  🤖 Auto
+{% elif u.flagged %}
+  ⚠ Manual
+{% else %}
+  ✔ Clean
+{% endif %}
+</td>
+
+<!-- RATING -->
+<td>
+{% if u.rating_count and u.rating_count > 0 %}
+⭐ {{ "%.1f"|format(u.rating_sum/u.rating_count) }}
+{% else %}
+—
+{% endif %}
+</td>
+
+<!-- LAST LOGIN -->
+<td>
+{% if u.last_login %}
+{{ u.last_login.strftime("%d %b %Y") }}
+{% else %}
+Never
+{% endif %}
+</td>
+
+<!-- ACTION -->
+<td class="actions">
+
+{% if u.status != "blocked" %}
+<a href="{{ url_for('admin.block_user', user_id=u._id) }}"
+   class="btn-block">Block</a>
+{% endif %}
+<a href="{{ url_for('admin.view_user', user_id=u._id) }}"
+   class="btn-view">
+   View
+</a>
+
+{% if u.role=="freelancer" and not u.verified %}
+<a href="{{ url_for('admin.verify_user', user_id=u._id) }}"
+   class="btn-verify">Verify</a>
+{% endif %}
+
+{% if not u.flagged %}
+<a href="{{ url_for('admin.flag_user', user_id=u._id) }}"
+   class="btn-flag">Flag</a>
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+  </table>
+<br>
+
+<a class="btn verify"
+   href="{{ url_for('admin.ai_review') }}">
+   🤖 Run AI Scan
+</a>
+</div>
+
+<script>
+  const input = document.getElementById("searchInput");
+  const rows = document.querySelectorAll(".searchable");
+
+  input.addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+
+    rows.forEach(row => {
+      row.style.display =
+        row.innerText.toLowerCase().includes(value)
+          ? ""
+          : "none";
+    });
+  });
+</script>
+
+</body>
+</html>

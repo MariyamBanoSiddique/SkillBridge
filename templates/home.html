@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | AI-Powered Freelance Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="logo">Skill<span>Bridge</span></a>
+        <div class="nav-links">
+            <a href="#features">How It Works</a>
+            <a href="#ai">AI Features</a>
+            <a href="#categories">Categories</a>
+            <div class="auth-buttons">
+                <a href="{{ url_for('auth.login') }}" class="btn-login">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn-register">Join Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">Find the perfect AI-matched <span>freelance</span> services for your business</h1>
+        <p class="hero-subtitle">SkillBridge uses advanced AI to connect you with the most qualified freelancers based on skill matching, project requirements, and credibility scores.</p>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="What service are you looking for?">
+            <button class="search-button">Search</button>
+        </div>
+        
+        <div class="auth-buttons">
+            <a href="{{ url_for('auth.login') }}" class="btn-login">I'm a Freelancer</a>
+            <a href="{{ url_for('auth.register') }}" class="btn-register">I Need a Service</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title">Why Choose SkillBridge?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">AI-Powered Matching</h3>
+                <p class="feature-desc">Our intelligent algorithm matches projects with freelancers based on skills, experience, and project requirements using TF-IDF and Cosine Similarity.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Fake Profile Detection</h3>
+                <p class="feature-desc">Advanced AI detects and flags suspicious profiles, ensuring you work with verified and credible professionals.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Smart Skill Suggestions</h3>
+                <p class="feature-desc">Get AI-generated skill recommendations to optimize your profile and increase your chances of getting hired.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Real-time Project Tracking</h3>
+                <p class="feature-desc">Monitor project progress from start to finish with transparent status updates and milestone tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="cta-title">Ready to Start Your Freelance Journey?</h2>
+        <p class="cta-subtitle">Join thousands of clients and freelancers already using SkillBridge for smarter collaborations.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('auth.register') }}" class="btn-cta-primary">Get Started - It's Free</a>
+            <a href="{{ url_for('auth.login') }}" class="btn-cta-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>SkillBridge</h3>
+        <p>AI-Powered Freelancing Platform for Smarter Client–Freelancer Collaboration</p>
+        <p>© 2024 SkillBridge. All rights reserved. | Project by Mariyam Bano</p>
+    </footer>
+
+    <script>
+        // Simple search functionality
+        document.querySelector('.search-button').addEventListener('click', function() {
+            const searchQuery = document.querySelector('.search-input').value;
+            if(searchQuery.trim()) {
+                alert('Search functionality will be implemented in the next version!\nYou searched for: ' + searchQuery);
+            }
+        });
+        
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                document.querySelector('.search-button').click();
+            }
+        });
+    </script>
+</body>
+</html>
