@@ -1,0 +1,459 @@
+/* review_user.css - User Review Page */
+
+/* ================= VARIABLES (Same as admin.css) ================= */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-color: #10b981;
+    --dark-bg: #1a1a2e;
+    --card-bg: #16213e;
+    --light-text: #f8fafc;
+    --text-muted: #94a3b8;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    --radius: 12px;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    --info: #3b82f6;
+}
+
+/* ================= BASE STYLES ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--dark-bg);
+    color: var(--light-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ================= HEADER ================= */
+h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    position: relative;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+/* ================= HR STYLES ================= */
+hr {
+    border: none;
+    height: 2px;
+    background: var(--border-color);
+    margin: 40px 0;
+    border-radius: 1px;
+    opacity: 0.3;
+    animation: expand 0.8s ease-out;
+}
+
+@keyframes expand {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* ================= SECTION HEADINGS ================= */
+h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+    position: relative;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+h3::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+/* ================= PROFILE INFO ================= */
+p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+p b {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-right: 8px;
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* ================= STATUS STYLING ================= */
+p:has(b:contains("Status:")) span,
+p:has(b:contains("Trust:")) span,
+p:has(b:contains("Verified:")) span {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-left: 8px;
+}
+
+/* Status Badges */
+p:has(b:contains("Status:")) span {
+    background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+    color: white;
+}
+
+p:has(b:contains("Status: blocked")) span {
+    background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+}
+
+/* Trust Badges */
+p:has(b:contains("Trust: low")) span {
+    background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+    color: white;
+}
+
+p:has(b:contains("Trust: normal")) span {
+    background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+    color: white;
+}
+
+p:has(b:contains("Trust: review")) span {
+    background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+    color: white;
+}
+
+/* Verified Badges */
+p:has(b:contains("Verified: True")) span,
+p:has(b:contains("Verified: true")) span {
+    background: linear-gradient(135deg, var(--info) 0%, #1d4ed8 100%);
+    color: white;
+}
+
+p:has(b:contains("Verified: False")) span,
+p:has(b:contains("Verified: false")) span {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+}
+
+/* ================= RISK SCORE ================= */
+p:has(b:contains("Risk:")) {
+    position: relative;
+}
+
+p:has(b:contains("Risk:"))::after {
+    content: '';
+    position: absolute;
+    left: 130px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+p:has(b:contains("Risk:"))::before {
+    content: '';
+    position: absolute;
+    left: 130px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(150px * var(--risk-percent, 0.5));
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, 
+        var(--success) 0%,
+        var(--warning) 50%,
+        var(--danger) 100%);
+}
+
+/* ================= LISTS ================= */
+ul {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+li {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    list-style-type: none;
+    position: relative;
+    padding-left: 45px;
+}
+
+li:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #667eea;
+    transform: translateX(8px);
+}
+
+li::before {
+    content: '•';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #667eea;
+    font-size: 1.5rem;
+}
+
+/* ================= EMPTY STATES ================= */
+p:not(:has(b)) {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* ================= BACK BUTTON ================= */
+a[href*="users"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary-gradient));
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    margin-top: 30px;
+    animation: fadeInUp 0.5s ease-out 0.5s both;
+}
+
+a[href*="users"]::before {
+    content: '⬅';
+    font-size: 1.2rem;
+}
+
+a[href*="users"]:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 768px) {
+    body {
+        padding: 25px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+        text-align: center;
+    }
+    
+    h3 {
+        font-size: 1.4rem;
+    }
+    
+    p {
+        font-size: 1rem;
+    }
+    
+    p b {
+        min-width: 100px;
+    }
+    
+    ul {
+        padding: 20px;
+    }
+    
+    li {
+        padding: 12px 15px;
+        padding-left: 40px;
+    }
+    
+    a[href*="users"] {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.95rem;
+    }
+    
+    p b {
+        min-width: 80px;
+        font-size: 0.9rem;
+    }
+    
+    p:has(b:contains("Risk:"))::after,
+    p:has(b:contains("Risk:"))::before {
+        left: 100px;
+        width: 120px;
+    }
+    
+    ul {
+        padding: 15px;
+    }
+    
+    li {
+        padding: 10px;
+        padding-left: 35px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ================= CUSTOM SCROLLBAR ================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+/* ================= FOCUS STATES ================= */
+a:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ================= ANIMATION DELAYS ================= */
+h3:nth-child(1) { animation-delay: 0.1s; }
+h3:nth-child(2) { animation-delay: 0.2s; }
+h3:nth-child(3) { animation-delay: 0.3s; }
+h3:nth-child(4) { animation-delay: 0.4s; }
+h3:nth-child(5) { animation-delay: 0.5s; }
+
+p:nth-of-type(1) { animation-delay: 0.15s; }
+p:nth-of-type(2) { animation-delay: 0.2s; }
+p:nth-of-type(3) { animation-delay: 0.25s; }
+p:nth-of-type(4) { animation-delay: 0.3s; }
+p:nth-of-type(5) { animation-delay: 0.35s; }
+p:nth-of-type(6) { animation-delay: 0.4s; }
+p:nth-of-type(7) { animation-delay: 0.45s; }

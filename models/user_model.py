@@ -133,18 +133,23 @@ class User:
         return list(self.collection.find())
     
     def update_user(self, user_id, data):
+
         if isinstance(user_id, str):
             user_id = ObjectId(user_id)
 
-        # prevent updating restricted fields
         data.pop("_id", None)
         data.pop("password", None)
         data.pop("email", None)
+
+        # ✅ AUTO MARK PROFILE COMPLETE
+        if data:
+            data["profile_completed"] = True
 
         self.collection.update_one(
             {"_id": user_id},
             {"$set": data}
         )
+
 
     def flag_user(self, user_id):
 

@@ -3,24 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Freelancer Dashboard | SkillBridge</title>
-
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/freelancer_dashboard.css') }}">
-
-  <style>
-    .dashboard-section { display: none; }
-    .dashboard-section.active { display: block; }
-
-    .empty-state {
-      padding: 20px;
-      background: #f6f7fb;
-      border-radius: 8px;
-      color: #666;
-      text-align: center;
-      margin-top: 15px;
-    }
-  </style>
 </head>
 <body>
 
@@ -77,7 +60,7 @@
 
 <div class="profile-warning">
 
-⚠️ <strong>Profile Incomplete:</strong>
+ <strong> ⚠️Profile Incomplete:</strong>
 Please complete:
 
 {% for field in profile_missing %}
@@ -185,7 +168,8 @@ Complete Now
             {% if project.status == "submitted" %}
               <span class="status-badge status-pending">Waiting for client review</span>
             {% endif %}
-            {% if project.status in ["submitted", "revision_requested", "in_progress"] %}
+            {% if project.status in ["hired","submitted","in_progress","revision_requested","completed"] %}
+
 
 {% endif %}
 

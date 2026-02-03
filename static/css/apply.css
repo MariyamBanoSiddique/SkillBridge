@@ -1,0 +1,347 @@
+/* apply_project.css - Matching Color Family */
+
+/* ================= VARIABLES ================= */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-color: #10b981; /* Emerald */
+    --dark-bg: #1a1a2e;
+    --card-bg: #16213e;
+    --light-text: #f8fafc;
+    --text-muted: #94a3b8;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    --radius: 12px;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* ================= BASE STYLES ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: var(--light-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ================= FORM CONTAINER ================= */
+.form-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= FORM HEADER ================= */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.form-header h2 {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.project-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding: 5px 0;
+}
+
+/* ================= FORM STYLES ================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ================= FORM GROUPS ================= */
+.form-group {
+    margin-bottom: 5px;
+}
+
+.form-group label {
+    color: var(--light-text);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* ================= FORM CONTROLS ================= */
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--input-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--light-text);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+.btn-submit {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(-1px);
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-submit:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ================= FORM TIP ================= */
+.form-tip {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    padding: 15px 20px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    margin-top: 30px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.form-tip strong {
+    color: #10b981;
+}
+
+/* ================= FORM VALIDATION ================= */
+.form-control:invalid {
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.form-control:valid {
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 30px 25px;
+        margin: 20px;
+    }
+    
+    .project-title {
+        font-size: 1.75rem;
+    }
+    
+    .form-header h2 {
+        font-size: 1.25rem;
+    }
+    
+    .form-control {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+    
+    .btn-submit {
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .form-container {
+        padding: 25px 20px;
+    }
+    
+    .project-title {
+        font-size: 1.5rem;
+    }
+    
+    form {
+        gap: 20px;
+    }
+    
+    .form-tip {
+        font-size: 0.9rem;
+        padding: 12px 16px;
+    }
+}
+
+/* ================= FOCUS VISIBLE FOR ACCESSIBILITY ================= */
+.form-control:focus-visible,
+.btn-submit:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ================= DISABLED STATE ================= */
+.btn-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-submit:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+.btn-submit {
+    animation: pulse 2s infinite;
+}
+
+/* ================= INPUT HINTS ================= */
+.form-group small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+/* ================= SUCCESS/ERROR STATES ================= */
+.form-group.success .form-control {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.form-group.error .form-control {
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.form-group.success::after {
+    content: '✓';
+    color: #10b981;
+    position: absolute;
+    right: 15px;
+    top: 40px;
+}
+
+.form-group.error::after {
+    content: '✗';
+    color: #ef4444;
+    position: absolute;
+    right: 15px;
+    top: 40px;
+}
+
+/* ================= LOADING STATE ================= */
+.btn-submit.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-submit.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

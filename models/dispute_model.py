@@ -8,24 +8,18 @@ class Dispute:
         self.collection = db.disputes
 
 
-    def create(self, project_id, user_id, reason, file=None):
+    def create(self, project_id, user_id, reason, file):
 
-        dispute = {
+        self.collection.insert_one({
             "project_id": ObjectId(project_id),
-            "raised_by": ObjectId(user_id),
+            "raised_by": ObjectId(user_id),   # ✅ FIX
             "reason": reason,
             "file": file,
+            "status": "open",
+            "created_at": datetime.utcnow()
+        })
 
-            "status": "pending",   # pending | reviewing | resolved | rejected
 
-            "admin_response": None,
-            "resolved_by": None,
-
-            "created_at": datetime.utcnow(),
-            "updated_at": None
-        }
-
-        self.collection.insert_one(dispute)
 
 
     def get_all(self):

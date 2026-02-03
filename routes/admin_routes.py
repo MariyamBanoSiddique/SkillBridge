@@ -32,9 +32,24 @@ def dashboard():
     }
     users = user_model.get_all()
 
+    # Run AI on all users
+    for u in users:
+        evaluate_user(current_app.db, u["_id"])
 
-    return render_template("admin/dashboard.html", stats=stats)
+    # Reload after AI update
+    users = user_model.get_all()
 
+    risky_users = [
+        u for u in users
+        if u.get("trust_status") in ["low", "review"]
+        or u.get("under_review") == True
+    ]
+
+    return render_template(
+        "admin/dashboard.html",
+        stats=stats,
+        risky_users=risky_users
+    )
 
 # ================= USERS =================
 @admin_bp.route("/users")
@@ -210,8 +225,33 @@ def ai_review():
             "risk": updated.get("risk_score", 0),
             "trust": updated.get("trust_status", "normal")
         })
+    
 
     return render_template(
         "admin/ai_review.html",
         reviewed=reviewed
+    )
+@admin_bp.route("/review-user/<user_id>")
+@login_required(role="admin")
+def review_user(user_id):
+
+    user_model = User(current_app.db)
+    project_model = Project(current_app.db)
+    proposal_model = Proposal(current_app.db)
+    dispute_model = Dispute(current_app.db)
+
+    uid = ObjectId(user_id)
+
+    user = user_model.find_by_id(uid)
+
+    projects = project_model.by_user(uid)
+    proposals = proposal_model.get_by_user(uid)
+    disputes = dispute_model.get_by_user(uid)
+
+    return render_template(
+        "admin/review_user.html",
+        user=user,
+        projects=projects,
+        proposals=proposals,
+        disputes=disputes
     )

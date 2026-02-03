@@ -3,46 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Client Dashboard | SkillBridge</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
-
-<style>
-.dashboard-section{display:none;}
-.dashboard-section.active{display:block;}
-
-.empty-state{
-  padding:20px;
-  background:#f6f7fb;
-  border-radius:8px;
-  color:#666;
-  text-align:center;
-  margin-top:15px;
-}
-
-.ai-match-box{
-  background:#f8fafc;
-  padding:14px;
-  margin-bottom:12px;
-  border-left:4px solid #22c55e;
-  border-radius:8px;
-}
-
-.client-card{
-  display:flex;
-  gap:15px;
-  align-items:center;
-  margin-bottom:20px;
-}
-
-.client-card img{
-  width:80px;
-  height:80px;
-  border-radius:50%;
-}
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/client_dashboard.css') }}">
 </head>
-
 <body>
 
 <!-- ================= TOP BAR ================= -->
@@ -88,12 +50,13 @@ src="{{ url_for('static', filename=client.profile_image or 'img/default-user.png
 
 </aside>
 
-<!-- ================= MAIN ================= -->
+<!-- ================= MAIN CONTENT AREA ================= -->
+<div class="dashboard-content">
+
+<!-- ================= PROFILE WARNING ================= -->
 {% if profile_incomplete %}
-
 <div class="profile-warning">
-
-⚠️ <strong>Profile Incomplete:</strong>
+ <strong> ⚠️Profile Incomplete:</strong>
 Please complete:
 
 {% for field in profile_missing %}
@@ -103,69 +66,57 @@ Please complete:
 <a href="{{ url_for('profile.edit_profile') }}" class="warn-link">
 Complete Now
 </a>
-
 </div>
-
 {% endif %}
 
-
 <!-- ================= CLIENT CARD ================= -->
-<section class="card client-card">
+<section class="client-card">
 
 <img src="{{ url_for('static', filename=client.profile_image or 'img/default-user.png') }}">
 
-<div>
-
+<div class="client-info">
 <h2>{{ client.name }}</h2>
 
-<div style="display:flex;gap:20px;margin-top:10px;">
-
-<div>
+<div class="stats-container">
+<div class="stat-item">
 <strong>{{ stats.completed }}</strong><br>
 <span class="muted">Completed</span>
 </div>
 
-<div>
+<div class="stat-item">
 <strong>{{ stats.working }}</strong><br>
 <span class="muted">Working</span>
 </div>
 
-<div>
+<div class="stat-item">
 <strong>{{ stats.open }}</strong><br>
 <span class="muted">Open</span>
 </div>
-
 </div>
 
 </div>
 </section>
+
 <!-- ================= ACCOUNT STATUS ================= -->
-
 <div class="client-status-bar">
+<div class="account-badges">
+{% if verified %}
+<span class="badge verified">✅ Verified</span>
+{% endif %}
 
-  <div class="account-badges">
+{% if under_review %}
+<span class="badge review">⚠ Under Review</span>
+{% endif %}
 
-  {% if verified %}
-    <span class="badge verified">✅ Verified</span>
-  {% endif %}
+{% if client.trust_status == "new" %}
+<span class="badge info">🆕 New User</span>
+{% endif %}
 
-  {% if under_review %}
-    <span class="badge review">⚠ Under Review</span>
-  {% endif %}
-
-  {% if client.trust_status == "new" %}
-
-    <span class="badge info">🆕 New User</span>
-  {% endif %}
-
-  {% if client.trust_status == "low" %}
-
-    <span class="badge danger">🚫 High Risk</span>
-  {% endif %}
-
+{% if client.trust_status == "low" %}
+<span class="badge danger">🚫 High Risk</span>
+{% endif %}
 </div>
-
-
+</div>
 
 <!-- ================= DASHBOARD ================= -->
 <section id="dashboard" class="dashboard-section active">
@@ -175,57 +126,41 @@ Complete Now
 <h3>🤖 AI Recommended Freelancers</h3>
 
 {% if project_matches %}
-
 {% for block in project_matches %}
 {% if block.project.status == "open" %}
 
 <div class="card">
-
 <h4>{{ block.project.title }}</h4>
-
 {% if block.project.description %}
 <p class="muted">{{ block.project.description }}</p>
 {% endif %}
 
 {% if block.matches %}
-
 {% for match in block.matches %}
-
 <div class="ai-match-box">
-
 <p><strong>{{ match.freelancer.name }}</strong></p>
-
 <p class="muted">
 Skills: {{ match.freelancer.skills | join(", ") }}
 </p>
-
 <p>🔥 Match: <strong>{{ match.score }}%</strong></p>
-
 <a class="btn"
 href="{{ url_for('freelancer.public_profile',
 freelancer_id=match.freelancer._id) }}">
 View Profile
 </a>
-
 </div>
-
 {% endfor %}
-
 {% else %}
 <p class="muted">No AI matches.</p>
 {% endif %}
-
 </div>
-
 {% endif %}
 {% endfor %}
-
 {% else %}
 <div class="empty-state">No AI recommendations yet.</div>
 {% endif %}
 
 </section>
-
 
 <!-- ================= PROJECTS ================= -->
 <section id="projects" class="dashboard-section">
@@ -233,41 +168,29 @@ View Profile
 <h2>Your Projects</h2>
 
 {% if project_data %}
-
 {% for item in project_data %}
-
 <div class="card project-card">
-
 <h3>{{ item.project.title }}</h3>
-
 <p>{{ item.project.description }}</p>
-
 <p><strong>Skills:</strong> {{ item.project.skills | join(", ") }}</p>
 <p><strong>Budget:</strong> ₹{{ item.project.budget }}</p>
 <p><strong>Status:</strong> {{ item.project.status }}</p>
 
-
 <!-- ================= OPEN ================= -->
 {% if item.project.status == "open" %}
-
 <a class="btn"
 href="{{ url_for('client.edit_project', project_id=item.project._id) }}">
 Edit
 </a>
-
 <a class="btn btn-danger"
 href="{{ url_for('client.delete_project', project_id=item.project._id) }}">
 Delete
 </a>
-
 {% endif %}
-
 
 <!-- ================= SUBMITTED ================= -->
 {% if item.project.status == "submitted" %}
-
 <hr>
-
 <a class="btn"
 href="{{ url_for('static',
 filename='uploads/' ~ item.project.deliverable) }}"
@@ -279,191 +202,131 @@ Download Work
 action="{{ url_for('client.approve_project',
 project_id=item.project._id) }}"
 style="display:inline">
-
 <button class="btn btn-success">
 Approve
 </button>
-
 </form>
 
 <form method="POST"
 action="{{ url_for('client.reject_project',
 project_id=item.project._id) }}"
 style="display:inline">
-
 <textarea name="revision_note"
 placeholder="Explain changes..."
 required></textarea>
-
 <button class="btn btn-danger">
 Request Revision
 </button>
-
 </form>
-
 {% endif %}
-
 
 <!-- ================= COMPLETED ================= -->
 {% if item.project.status == "completed" and not item.project.get("rated") %}
-
-
 <hr>
-
 <h4>Rate Freelancer</h4>
-
 <form method="POST"
 action="{{ url_for('client.rate_project',
 project_id=item.project._id) }}">
-
 <select name="rating" required>
-
 <option value="">Rating</option>
 <option>1</option>
 <option>2</option>
 <option>3</option>
 <option>4</option>
 <option>5</option>
-
 </select>
-
 <textarea name="feedback"
 placeholder="Give feedback..."
 required></textarea>
-
 <button class="btn btn-success">
 Submit Rating
 </button>
-
 </form>
-
 {% endif %}
 
-
 <hr>
-
 <!-- ================= PROPOSALS ================= -->
 <h4>Proposals</h4>
-
 {% if item.proposals %}
-
 {% for p in item.proposals %}
-
 <div class="proposal-box">
-
 <p><strong>{{ p.freelancer.name }}</strong></p>
-
 <p>{{ p.proposal.message }}</p>
-
 <p>
 ₹{{ p.proposal.cost }} |
 Match {{ p.proposal.match_score }}%
 </p>
-
-
 <a class="btn"
 href="{{ url_for('freelancer.public_profile',
 freelancer_id=p.freelancer._id) }}">
 View Profile
 </a>
 
-
 {% if item.project.status == "open" %}
-
 <form method="POST"
 action="{{ url_for('client.accept_proposal',
 proposal_id=p.proposal._id) }}"
 style="display:inline">
-
 <button class="btn btn-success">
 Hire
 </button>
-
 </form>
-
 
 <form method="POST"
 action="{{ url_for('client.reject_proposal',
 proposal_id=p.proposal._id) }}"
 style="display:inline">
-
 <button class="btn btn-danger">
 Reject
 </button>
-
 </form>
-
 {% endif %}
-
 </div>
-
 {% endfor %}
-
 {% else %}
 <p class="muted">No proposals yet.</p>
 {% endif %}
-
 </div>
-
 {% endfor %}
-
 {% else %}
 <div class="empty-state">No projects posted yet.</div>
 {% endif %}
 
 </section>
 
-
 <!-- ================= DISPUTES ================= -->
 <section id="disputes" class="dashboard-section">
-
 <h2>Raise Dispute</h2>
-
 {% if project_data %}
-
 {% for item in project_data %}
-
-{% if item.project.status in ["submitted","in_progress","revision_requested"] %}
-
+{% if item.project.status in ["hired","in_progress","submitted","revision_requested"] %}
 <div class="card project-card">
-
 <h3>{{ item.project.title }}</h3>
-
 <form method="POST"
 enctype="multipart/form-data"
 action="{{ url_for('dispute.raise_dispute',
 project_id=item.project._id) }}">
-
 <textarea name="reason"
 required
 placeholder="Explain issue..."></textarea>
-
 <input type="file" name="evidence" required>
-
 <button class="btn btn-danger">
 Submit Dispute
 </button>
-
 </form>
-
 </div>
-
 {% endif %}
 {% endfor %}
-
 {% else %}
 <div class="empty-state">No projects for dispute.</div>
 {% endif %}
-
 </section>
 
-</main>
-</div>
-
+</div> <!-- END dashboard-content -->
+</div> <!-- END dashboard -->
 
 <!-- ================= JS ================= -->
 <script>
-
 const links=document.querySelectorAll('.sidebar a,.dropdown-content a');
 const sections=document.querySelectorAll('.dashboard-section');
 
@@ -483,8 +346,8 @@ showSection(l.getAttribute('href'));
 });
 
 if(window.location.hash)showSection(window.location.hash);
-
 </script>
+
 {% if profile_incomplete %}
 <script>
 window.onload = function () {
@@ -493,5 +356,35 @@ window.onload = function () {
 </script>
 {% endif %}
 
+<script>
+// Snackbar functionality
+function showSnackbar(message, type = 'success', duration = 3000) {
+    const existing = document.querySelector('.snackbar');
+    if (existing) existing.remove();
+    
+    const snackbar = document.createElement('div');
+    snackbar.className = `snackbar ${type}`;
+    snackbar.textContent = message;
+    document.body.appendChild(snackbar);
+    
+    setTimeout(() => snackbar.classList.add('show'), 10);
+    
+    setTimeout(() => {
+        snackbar.classList.remove('show');
+        setTimeout(() => {
+            if (snackbar.parentNode) snackbar.parentNode.removeChild(snackbar);
+        }, 500);
+    }, duration);
+}
+
+// Check for dispute submission
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if (urlParams.has('dispute')) {
+        showSnackbar('Dispute submitted successfully!', 'success');
+    }
+});
+</script>
 </body>
 </html>

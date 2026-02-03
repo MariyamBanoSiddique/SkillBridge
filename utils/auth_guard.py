@@ -8,7 +8,8 @@ def login_required(role=None, require_profile=True):
     def decorator(f):
 
         @wraps(f)
-        def wrapper(*args, **kwargs):
+        def wrapped_view(*args, **kwargs):
+
 
             # 1. Check login
             if "user_id" not in session:
@@ -32,7 +33,8 @@ def login_required(role=None, require_profile=True):
                 return redirect(url_for("auth.login"))
 
             # 4. Profile completeness check (for snackbar + popup)
-            if user.get("role") != "admin":
+            if user.get("role") != "admin" and require_profile:
+
 
                 missing = []
 
@@ -64,11 +66,10 @@ def login_required(role=None, require_profile=True):
 
             else:
                 # Admin does not need profile check
-                session["profile_incomplete"] = False
                 session["profile_missing"] = []
 
             return f(*args, **kwargs)
 
-        return wrapper
+        return wrapped_view
 
     return decorator

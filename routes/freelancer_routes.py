@@ -49,7 +49,13 @@ def dashboard():
     active_projects = list(
         project_model.collection.find({
             "assigned_freelancer": {"$in": [freelancer_id, str(freelancer_id)]},
-            "status": {"$in": ["hired", "in_progress", "submitted", "revision_requested"]}
+            "status": {"$in": [
+                "hired",
+                "in_progress",
+                "submitted",
+                "revision_requested"
+                ]}
+
         })
     )
 

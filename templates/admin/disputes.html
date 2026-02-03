@@ -1,65 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | Disputes</title>
+  <meta charset="UTF-8">
+  <title>Admin | Disputes</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/dispute.css') }}">
 </head>
 
 <body>
 
-<h2>Disputes</h2>
+<h2>⚠ Dispute Management</h2>
 
-{% for item in disputes %}
+<hr>
 
-<div class="card warning">
+{% if disputes %}
 
-  <h4>{{ item.project.title }}</h4>
+  {% for item in disputes %}
 
-  <p><b>Raised By:</b> {{ item.user.name }}</p>
+  <div class="card warning">
 
-  <p><b>Reason:</b> {{ item.dispute.reason }}</p>
+    <h3>{{ item.project.title }}</h3>
 
-  <p>Status: {{ item.dispute.status }}</p>
+    <p><b>User:</b>
+      {{ item.user.name }} ({{ item.user.email }})
+    </p>
 
-  {% if item.dispute.file %}
-    <a href="{{ url_for('static',
-       filename='uploads/disputes/' + item.dispute.file) }}"
-       target="_blank">View Evidence</a>
-  {% endif %}
+    <p><b>Reason:</b>
+      {{ item.dispute.reason }}
+    </p>
 
-  {% if item.dispute.status != "resolved" %}
+    <p><b>Status:</b>
+      {{ item.dispute.status }}
+    </p>
 
-  <form method="POST"
-      action="{{ url_for('admin.resolve_dispute',
-                          dispute_id=item.dispute._id) }}">
+    {% if item.dispute.file %}
+      <a class="btn"
+         href="{{ url_for('static',
+          filename='uploads/disputes/' + item.dispute.file) }}"
+         target="_blank">
+         📎 View Evidence
+      </a>
+    {% endif %}
 
-  <input type="hidden" name="csrf" value="1">
+    <hr>
 
-  <textarea name="response"
-            placeholder="Admin response"
-            required></textarea>
+    <!-- USER ACTIONS -->
 
-  <button type="submit" class="btn">Resolve</button>
+    <a class="btn"
+       href="{{ url_for('admin.review_user',
+       user_id=item.user._id) }}">
+       👤 Review Profile
+    </a>
 
-</form>
+    <a class="btn btn-danger"
+       href="{{ url_for('admin.block_user',
+       user_id=item.user._id) }}">
+       🚫 Block User
+    </a>
 
+    <hr>
 
-  {% else %}
+    <!-- RESOLUTION -->
 
-  <p><b>Admin:</b> {{ item.dispute.admin_response }}</p>
+    {% if item.dispute.status != "resolved" %}
 
-  {% endif %}
+      <form method="POST"
+            action="{{ url_for('admin.resolve_dispute',
+            dispute_id=item.dispute._id) }}">
 
-</div>
+        <textarea name="response"
+          placeholder="Write admin solution..."
+          required></textarea>
+
+        <button type="submit"
+                class="btn btn-success">
+          ✅ Resolve Dispute
+        </button>
+
+      </form>
+
+    {% else %}
+
+      <p><b>Admin Reply:</b></p>
+      <p>{{ item.dispute.admin_response }}</p>
+
+    {% endif %}
+
+  </div>
+
+  {% endfor %}
 
 {% else %}
-<p>No disputes.</p>
-{% endfor %}
 
+  <p class="muted">No disputes found.</p>
+
+{% endif %}
 
 </body>
 </html>

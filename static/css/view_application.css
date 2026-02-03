@@ -1,0 +1,499 @@
+/* view_application.css - Matching Color Family */
+
+/* ================= VARIABLES ================= */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-color: #10b981; /* Emerald */
+    --dark-bg: #1a1a2e;
+    --card-bg: #16213e;
+    --light-text: #f8fafc;
+    --text-muted: #94a3b8;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    --radius: 12px;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ================= BASE STYLES ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: var(--light-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= BACK BUTTON ================= */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #667eea;
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+/* ================= HEADING ================= */
+h2 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    margin-bottom: 35px;
+    animation: slideIn 0.5s ease-out;
+}
+
+.section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.section:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.section h3 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+/* ================= CARDS ================= */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: #667eea;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: var(--light-text);
+}
+
+.card strong {
+    color: var(--text-muted);
+    font-weight: 600;
+    min-width: 140px;
+    display: inline-block;
+}
+
+/* ================= MUTED TEXT ================= */
+.muted {
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--border-color);
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+/* ================= BADGES ================= */
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Status-specific badge colors */
+.badge:contains("Open"),
+.badge:contains("Pending") {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge:contains("Accepted"),
+.badge:contains("Approved"),
+.badge:contains("Completed") {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge:contains("Rejected"),
+.badge:contains("Cancelled"),
+.badge:contains("Disputed") {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.badge:contains("In Progress"),
+.badge:contains("Submitted"),
+.badge:contains("Under Review") {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* ================= MATCH SCORE STYLING ================= */
+.card p:contains("Match Score") {
+    position: relative;
+}
+
+.card p:contains("Match Score")::after {
+    content: '🔥';
+    margin-left: 10px;
+    animation: firePulse 2s infinite;
+}
+
+@keyframes firePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ================= PROPOSAL MESSAGE ================= */
+.card > p:first-of-type {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    .section h3 {
+        font-size: 1.25rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card p {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .card strong {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+    
+    .badge {
+        margin-left: 0;
+        margin-top: 5px;
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+    
+    .back-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .section h3 {
+        font-size: 1.1rem;
+    }
+    
+    .card {
+        padding: 18px;
+    }
+}
+
+/* ================= FOCUS STATES ================= */
+.back-btn:focus-visible,
+.card:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ================= ANIMATION EFFECTS ================= */
+.card:hover .badge {
+    transform: scale(1.1);
+}
+
+/* ================= STATUS INDICATOR ================= */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.status-indicator::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.open::before {
+    background: #3b82f6;
+    box-shadow: 0 0 10px #3b82f6;
+}
+
+.status-indicator.accepted::before {
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+}
+
+.status-indicator.rejected::before {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ================= DETAILS EXPAND ================= */
+.details-expand {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.details-expand summary {
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--radius);
+    transition: all 0.3s;
+    list-style: none;
+    position: relative;
+}
+
+.details-expand summary::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+}
+
+.details-expand[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.details-expand summary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.details-expand div {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+}
+
+/* ================= TIMELINE VISUALIZATION ================= */
+.timeline-visual {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.timeline-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin: 10px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-progress {
+    height: 100%;
+    background: var(--primary-gradient);
+    border-radius: 4px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: progressFill 2s ease-out;
+}
+
+@keyframes progressFill {
+    from {
+        width: 0;
+    }
+    to {
+        width: var(--progress, 50%);
+    }
+}
+
+/* ================= PRINT STYLES ================= */
+@media print {
+    .back-btn {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .card {
+        background: white;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+    
+    .badge {
+        border: 1px solid #333;
+    }
+}
+
+/* ================= LOADING SKELETON ================= */
+.skeleton {
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.05) 25%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(255, 255, 255, 0.05) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: var(--radius);
+}
+
+.skeleton-line {
+    height: 20px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.skeleton-line.short {
+    width: 60%;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}

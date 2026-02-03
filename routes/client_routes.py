@@ -269,6 +269,11 @@ def edit_profile():
         }
 
         user_model.update_user(session["user_id"], update_data)
+
+        # ✅ REFRESH SESSION FLAGS
+        session["profile_incomplete"] = False
+        session["profile_missing"] = []
+
         return redirect(url_for("client.dashboard"))
 
     return render_template(

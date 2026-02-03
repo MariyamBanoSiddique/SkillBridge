@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Admin | User Review</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static',
+        filename='css/review_user.css') }}">
+
+  <style>
+    :root {
+      --risk-percent: {{ user.risk_score / 100 if user.risk_score else 0.5 }};
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h2>👤 User Review Panel</h2>
+
+<hr>
+
+<!-- ================= PROFILE ================= -->
+
+<h3>Profile Information</h3>
+
+<p><b>Name:</b> {{ user.name }}</p>
+<p><b>Email:</b> {{ user.email }}</p>
+<p><b>Role:</b> {{ user.role }}</p>
+<p><b>Status:</b> {{ user.status }}</p>
+<p><b>Verified:</b> {{ user.verified }}</p>
+<p><b>Risk Score:</b> {{ user.risk_score }}%</p>
+<p><b>Trust Status:</b> {{ user.trust_status }}</p>
+
+<hr>
+
+<!-- ================= BIO ================= -->
+
+<h3>Bio</h3>
+
+<p>{{ user.bio or "Not filled" }}</p>
+
+<hr>
+
+<!-- ================= PROJECTS ================= -->
+
+<h3>Projects</h3>
+
+{% if projects %}
+<ul>
+  {% for p in projects %}
+    <li>
+      {{ p.title }} ({{ p.status }})
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No projects found.</p>
+{% endif %}
+
+<hr>
+
+<!-- ================= PROPOSALS ================= -->
+
+<h3>Proposals</h3>
+
+{% if proposals %}
+<ul>
+  {% for p in proposals %}
+    <li>{{ p.message }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No proposals found.</p>
+{% endif %}
+
+<hr>
+
+<!-- ================= DISPUTES ================= -->
+
+<h3>⚠ Dispute History</h3>
+
+{% if disputes %}
+
+  {% for d in disputes %}
+
+    <div class="card warning">
+
+      <p><b>Reason:</b> {{ d.reason }}</p>
+
+      <p><b>Status:</b> {{ d.status }}</p>
+
+      {% if d.admin_response %}
+        <p><b>Admin Reply:</b></p>
+        <p>{{ d.admin_response }}</p>
+      {% endif %}
+
+    </div>
+
+  {% endfor %}
+
+{% else %}
+
+  <p>No disputes recorded.</p>
+
+{% endif %}
+
+<hr>
+
+<!-- ================= ADMIN ACTION ================= -->
+
+<h3>Admin Actions</h3>
+
+<a class="btn"
+   href="{{ url_for('admin.block_user',
+   user_id=user._id) }}">
+   🚫 Block User
+</a>
+
+<a class="btn"
+   href="{{ url_for('admin.verify_user',
+   user_id=user._id) }}">
+   ✅ Verify User
+</a>
+
+<hr>
+
+<a class="btn"
+   href="{{ url_for('admin.users') }}">
+   ⬅ Back to Users
+</a>
+
+</body>
+</html>

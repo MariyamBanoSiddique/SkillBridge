@@ -62,8 +62,15 @@ def calculate_risk(user, proposals, projects, disputes):
 
 
     # ================= FAKE PROFILE =================
-    if not user.get("bio") or not user.get("skills"):
-        risk += 15
+    # Fake profile check
+    if user["role"] == "freelancer":
+        if not user.get("bio") or not user.get("skills"):
+            risk += 15
+
+    if user["role"] == "client":
+        if not user.get("bio"):
+            risk += 15
+
 
 
     return min(risk, 100)
